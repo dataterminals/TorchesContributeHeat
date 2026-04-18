@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "patches": {
+        "integer": {
+            "torchesheat:config/torchescontributeheat.json": {
+                "scanRadius": "scan_radius"
+            }
+        },
+        "number": {
+            "torchesheat:config/torchescontributeheat.json": {
+                "peakHeatStrength": "peak_heat_strength"
+            }
+        }
+    },
+    "settings": [
+        {
+            "code": "scan_radius",
+            "type": "integer",
+            "ingui": "torchesheat:setting-scan_radius",
+            "default": 8,
+            "range": { "min": 2, "max": 16 }
+        },
+        {
+            "code": "peak_heat_strength",
+            "type": "float",
+            "ingui": "torchesheat:setting-peak_heat_strength",
+            "default": 12.0,
+            "logarithmic": false,
+            "range": { "min": 1.0, "max": 50.0 }
+        }
+    ]
+}

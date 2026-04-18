@@ -1,0 +1,15 @@
+[
+    {
+        "op": "addmerge",
+        "path": "/entityClassByType",
+        "file": "game:blocktypes/wood/torch.json",
+        "side": "Server",
+        "value": {
+            "*-lit-up":         "TorchHeatSource",
+            "*-lit-wall-north": "TorchHeatSource",
+            "*-lit-wall-south": "TorchHeatSource",
+            "*-lit-wall-east":  "TorchHeatSource",
+            "*-lit-wall-west":  "TorchHeatSource"
+        }
+    }
+]

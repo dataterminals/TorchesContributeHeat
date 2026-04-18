@@ -1,0 +1,7 @@
+{
+    "setting-scan_radius": "Torch Heat Radius",
+    "setting-scan_radius-desc": "How many blocks away a lit torch emits warmth (default: 8).",
+
+    "setting-peak_heat_strength": "Torch Peak Heat Strength",
+    "setting-peak_heat_strength-desc": "Heat strength at point-blank. A campfire is ~40-50; default torch is 12 (~25% of a campfire). Scales linearly to zero at the radius edge."
+}

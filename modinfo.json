@@ -1,0 +1,14 @@
+{
+    "type": "code",
+    "modid": "torchesheat",
+    "name": "Torches Contribute Heat",
+    "description": "Lit torches (wall-mounted and standing) act as minor heat sources. They warm nearby players and contribute to room temperature via the same IHeatSource system used by firepits, but at a fraction of the strength.",
+    "authors": [ "lionfox" ],
+    "version": "1.0.0",
+    "side": "Universal",
+    "requiredOnClient": true,
+    "requiredOnServer": true,
+    "dependencies": {
+        "game": "1.20.0"
+    }
+}
