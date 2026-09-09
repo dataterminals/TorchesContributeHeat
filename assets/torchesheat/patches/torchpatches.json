@@ -1,15 +1,12 @@
 [
-    {
-        "op": "addmerge",
-        "path": "/entityClassByType",
-        "file": "game:blocktypes/wood/torch.json",
-        "side": "Server",
-        "value": {
-            "*-lit-up":         "TorchHeatSource",
-            "*-lit-wall-north": "TorchHeatSource",
-            "*-lit-wall-south": "TorchHeatSource",
-            "*-lit-wall-east":  "TorchHeatSource",
-            "*-lit-wall-west":  "TorchHeatSource"
-        }
-    }
+	{
+		// Appends to the existing lit-torch behavior list (vanilla has CanIgnite there).
+		// "*-lit-*" covers every orientation - torch-basic-lit-up plus the wall
+		// variants torch-basic-lit-north/east/south/west.
+		"op": "add",
+		"file": "game:blocktypes/wood/torch.json",
+		"path": "/behaviorsbyType/*-lit-*/-",
+		"side": "Server",
+		"value": { "name": "TorchHeat" }
+	}
 ]

@@ -1,4 +1,6 @@
 obj/
+bin/
+build/
 *.pdb
 *.deps.json
 *.sourcelink.json

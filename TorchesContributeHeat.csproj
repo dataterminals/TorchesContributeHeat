@@ -1,20 +1,35 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <!-- Vintage Story 1.22 runs on .NET 10; mod assemblies must match. -->
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <AssemblyName>TorchesContributeHeat</AssemblyName>
     <RootNamespace>TorchesContributeHeat</RootNamespace>
-    <!-- Output DLL goes to mod root so it's picked up by VS mod loader -->
-    <OutputPath>../TorchesContributeHeat_1.0.0</OutputPath>
+    <Version>2.0.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
-  <!-- ── Adjust VS_PATH to your Vintage Story install directory ── -->
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <!-- ── Vintage Story install directory ──────────────────────────────────
+       Resolution order: -p:VS_PATH=... , then the VINTAGE_STORY environment
+       variable Vintage Story itself sets, then the usual install locations. -->
   <PropertyGroup>
-    <VS_PATH Condition="'$(VS_PATH)' == ''">H:\Vintagestory</VS_PATH>
+    <VS_PATH Condition="'$(VS_PATH)' == ''">$(VINTAGE_STORY)</VS_PATH>
+    <VS_PATH Condition="'$(VS_PATH)' == '' And Exists('$(LOCALAPPDATA)\Vintagestory\VintagestoryAPI.dll')">$(LOCALAPPDATA)\Vintagestory</VS_PATH>
+    <VS_PATH Condition="'$(VS_PATH)' == '' And Exists('C:\Program Files\Vintagestory\VintagestoryAPI.dll')">C:\Program Files\Vintagestory</VS_PATH>
+    <VS_PATH Condition="'$(VS_PATH)' == '' And Exists('D:\Vintagestory\VintagestoryAPI.dll')">D:\Vintagestory</VS_PATH>
   </PropertyGroup>
+
+  <Target Name="CheckVsPath" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(VS_PATH)\VintagestoryAPI.dll')"
+           Text="Could not find VintagestoryAPI.dll under VS_PATH='$(VS_PATH)'. Set the VINTAGE_STORY environment variable or build with -p:VS_PATH=&quot;C:\Path\To\Vintagestory&quot;." />
+  </Target>
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
@@ -35,5 +50,22 @@
     </Reference>
   </ItemGroup>
 
+  <!-- ── Assemble a loadable mod folder and zip it ───────────────────────── -->
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModStageDir>$(MSBuildProjectDirectory)\build\torchesheat</ModStageDir>
+      <ModZipPath>$(MSBuildProjectDirectory)\build\torchesheat_$(Version).zip</ModZipPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <ModAssets Include="assets\**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModStageDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModStageDir)" />
+    <Copy SourceFiles="modinfo.json" DestinationFolder="$(ModStageDir)" />
+    <Copy SourceFiles="@(ModAssets)" DestinationFiles="@(ModAssets->'$(ModStageDir)\assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Delete Files="$(ModZipPath)" />
+    <ZipDirectory SourceDirectory="$(ModStageDir)" DestinationFile="$(ModZipPath)" />
+    <Message Importance="high" Text="Packaged mod -> $(ModZipPath)" />
+  </Target>
 
 </Project>
