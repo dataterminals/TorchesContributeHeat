@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+### Fixed
+
+- **Clients without the mod crashed on connect** with `Don't know how to instantiate collectible behavior of class 'TorchHeat'`. 2.0.0 declared `requiredOnClient: false` on the theory that server-side heat calculation meant clients could go without the mod. That was wrong: clients do not load block types from their own assets, they receive them from the server, and the server's block data carries the `TorchHeat` behavior regardless of the patch's `side` setting. Because the mod was not marked required, the game never offered the client the "Missing mods" download, and the client then hit an unknown behavior class while reading block types.
+- `requiredOnClient` is now `true`. Players missing the mod get the game's download prompt (the mod must be on the mod database at the same version the server runs) instead of a crash.
+
 ## 2.0.0 — Vintage Story 1.22
 
 Rebuilt for 1.22. This release changes both how the mod hooks into the game and how strong torches are, so config values do not carry over from 1.0.0.

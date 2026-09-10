@@ -30,7 +30,7 @@ Vintage Story's *room* temperature — the number that drives cellar food preser
 
 Drop the `.zip` into your `Mods` folder.
 
-Heat is calculated server-side only, so on a multiplayer server **only the server needs the mod**. Clients may install it too if they want the in-game config UI.
+On a multiplayer server **both the server and every client need the mod**. The heat itself is computed server-side, but the `TorchHeat` behavior is part of the block definitions the server sends to each client on connect, and a client that lacks the class crashes while loading them. The mod is marked as required on the client, so a player without it gets the game's "Missing mods" prompt and can download it from the mod database instead of crashing - provided the exact version the server runs is published there.
 
 ## Configuration
 

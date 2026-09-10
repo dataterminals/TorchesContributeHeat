@@ -2,11 +2,11 @@
 	"type": "code",
 	"modid": "torchesheat",
 	"name": "Torches Contribute Heat",
-	"description": "Lit torches act as minor heat sources. Standing and wall-mounted lit torches warm nearby players through the same IHeatSource system firepits use, at a small fraction of a firepit's strength. Heat is calculated server-side, so clients do not need the mod installed. Strength and range are configurable in-game with ConfigLib.",
+	"description": "Lit torches act as minor heat sources. Standing and wall-mounted lit torches warm nearby players through the same IHeatSource system firepits use, at a small fraction of a firepit's strength. The mod must be installed on both server and clients: the behavior is part of the block data the server sends every client. Strength and range are configurable in-game with ConfigLib.",
 	"authors": [ "lionfox" ],
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"side": "Universal",
-	"requiredOnClient": false,
+	"requiredOnClient": true,
 	"requiredOnServer": true,
 	"dependencies": {
 		"game": "1.22.0"
