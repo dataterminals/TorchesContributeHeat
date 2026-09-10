@@ -1,11 +1,22 @@
 [
 	{
-		// Appends to the existing lit-torch behavior list (vanilla has CanIgnite there).
-		// "*-lit-*" covers every orientation - torch-basic-lit-up plus the wall
-		// variants torch-basic-lit-north/east/south/west.
+		// Torches. Appends to the existing lit-torch behavior list (vanilla has
+		// CanIgnite there). "*-lit-*" covers every orientation - torch-basic-lit-up
+		// plus the wall variants torch-basic-lit-north/east/south/west.
 		"op": "add",
 		"file": "game:blocktypes/wood/torch.json",
 		"path": "/behaviorsbyType/*-lit-*/-",
+		"side": "Server",
+		"value": { "name": "TorchHeat" }
+	},
+	{
+		// Wall-mounted torch holders, which are a separate blocktype. Their empty
+		// and filled states share one flat "behaviors" array, so this attaches to
+		// both; the behavior itself only emits heat on variants that give off
+		// light, which leaves empty brackets cold.
+		"op": "add",
+		"file": "game:blocktypes/metal/torchholder.json",
+		"path": "/behaviors/-",
 		"side": "Server",
 		"value": { "name": "TorchHeat" }
 	}

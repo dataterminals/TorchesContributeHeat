@@ -2,13 +2,13 @@
 
 A small [Vintage Story](https://www.vintagestory.at/) mod that makes lit torches act as minor heat sources.
 
-Standing and wall-mounted lit torches warm nearby players through the same `IHeatSource` system firepits use — at a small fraction of a firepit's strength. A torch-lit shelter takes the edge off the cold; it is not a substitute for a fire.
+Standing torches, wall-mounted torches and torches sitting in wall holders warm nearby players through the same `IHeatSource` system firepits use — at a small fraction of a firepit's strength. A torch-lit shelter takes the edge off the cold; it is not a substitute for a fire.
 
 **Game version:** 1.22.x
 
 ## What it actually does
 
-The mod attaches a `TorchHeat` block behavior to every lit torch variant. Vintage Story's body-temperature scanner picks it up automatically, so torches warm you and help you dry off exactly the way firepits and embers do.
+The mod attaches a `TorchHeat` block behavior to every lit torch variant and to the metal wall torch holders. Vintage Story's body-temperature scanner picks it up automatically, so torches warm you and help you dry off exactly the way firepits and embers do.
 
 Heat strength is on the game's own scale:
 
@@ -47,10 +47,18 @@ The mod logs what it loaded on startup, so you can confirm your settings took ef
 
 ```
 [TorchesContributeHeat] Loaded config: heatStrength=1.5, maxDistance=5
-[TorchesContributeHeat] TorchHeat behavior active on 5 block variants.
+[TorchesContributeHeat] TorchHeat active on 17 lit variants (29 blocks patched).
 ```
 
-If that second line instead reads `No blocks carry the TorchHeat behavior`, the JSON patch did not apply — most likely the mod needs updating for a newer game version.
+Torch holders keep their empty and filled states in one blocktype, so the behavior is
+attached to both and only produces heat on variants that actually emit light — hence the
+two numbers. An empty bracket stays cold.
+
+If that second line instead reads `No lit blocks carry the TorchHeat behavior`, the JSON
+patches did not apply — most likely the mod needs updating for a newer game version.
+
+Note that a torch in a holder never burns out in vanilla, so holders are a permanent heat
+source, unlike a placed torch that expires after a couple of in-game days.
 
 ## Building
 

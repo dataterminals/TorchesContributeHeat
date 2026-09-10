@@ -64,26 +64,32 @@ namespace TorchesContributeHeat
         {
             if (api.Side != EnumAppSide.Server) return;
 
-            int count = 0;
+            int attached = 0;
+            int lit = 0;
             foreach (Block block in api.World.Blocks)
             {
                 if (block?.Code == null) continue;
-                if (block.GetBehavior(typeof(BlockBehaviorTorchHeat), false) != null) count++;
+                if (block.GetBehavior(typeof(BlockBehaviorTorchHeat), false) is BlockBehaviorTorchHeat beh)
+                {
+                    attached++;
+                    if (beh.EmitsHeat) lit++;
+                }
             }
 
-            if (count == 0)
+            if (lit == 0)
             {
-                api.Logger.Warning("[TorchesContributeHeat] No blocks carry the TorchHeat behavior - the torch patch did not apply and torches will emit no heat. Vanilla blocktypes/wood/torch.json may have changed shape.");
+                api.Logger.Warning("[TorchesContributeHeat] No lit blocks carry the TorchHeat behavior - the patches did not apply and torches will emit no heat. Vanilla torch.json / torchholder.json may have changed shape.");
             }
             else
             {
-                api.Logger.Notification($"[TorchesContributeHeat] TorchHeat behavior active on {count} block variants.");
+                api.Logger.Notification($"[TorchesContributeHeat] TorchHeat active on {lit} lit variants ({attached} blocks patched).");
             }
         }
     }
 
     /// <summary>
-    /// Attached to every lit torch variant via JSON patch. Block.GetInterface checks
+    /// Attached to lit torches and to wall torch holders via JSON patch.
+    /// Block.GetInterface checks
     /// block behaviors before block entities, so this coexists with the vanilla
     /// "Torch" block entity that handles burnout and rain extinguishing - unlike a
     /// custom block entity, which would have to replace it.
@@ -99,9 +105,19 @@ namespace TorchesContributeHeat
     {
         public BlockBehaviorTorchHeat(Block block) : base(block) { }
 
+        /// <summary>
+        /// True only on variants that are actually alight. Torch holders keep their
+        /// empty and filled states in one blocktype with a flat "behaviors" array,
+        /// and behaviorsByType would replace that array rather than extend it - so
+        /// the behavior has to be attached to every holder variant. Light emission
+        /// is what separates a burning torch from a bare bracket.
+        /// </summary>
+        public bool EmitsHeat => block.LightHsv[2] > 0;
+
         public float GetHeatStrength(IWorldAccessor world, BlockPos heatSourcePos, BlockPos heatReceiverPos)
         {
             var cfg = TorchesContributeHeatMod.Config;
+            if (!EmitsHeat) return 0f;
             if (cfg.heatStrength <= 0f) return 0f;
 
             float maxDist = cfg.maxDistance;
