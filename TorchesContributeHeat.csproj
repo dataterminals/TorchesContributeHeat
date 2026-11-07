@@ -4,7 +4,7 @@
     <!-- Vintage Story 1.22 runs on .NET 10; mod assemblies must match. -->
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <AssemblyName>TorchesContributeHeat</AssemblyName>
+    <AssemblyName>$(ModAssembly)</AssemblyName>
     <RootNamespace>TorchesContributeHeat</RootNamespace>
     <Version>2.0.1</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -66,6 +66,16 @@
     <Delete Files="$(ModZipPath)" />
     <ZipDirectory SourceDirectory="$(ModStageDir)" DestinationFile="$(ModZipPath)" />
     <Message Importance="high" Text="Packaged mod -> $(ModZipPath)" />
+  </Target>
+
+  <!-- The output folder keeps only this version's DLL: an older one beside it (TorchesContributeHeat.dll from before the names
+       carried the version, or TorchesContributeHeat-<older>.dll) would be a second DLL with mod systems in a loadable mod folder. -->
+  <Target Name="RemoveOlderModDll" AfterTargets="Build">
+    <ItemGroup>
+      <OlderModDll Include="$(OutDir)TorchesContributeHeat.dll;$(OutDir)TorchesContributeHeat.deps.json;$(OutDir)TorchesContributeHeat.pdb;$(OutDir)TorchesContributeHeat-*.dll;$(OutDir)TorchesContributeHeat-*.deps.json;$(OutDir)TorchesContributeHeat-*.pdb"
+                   Exclude="$(OutDir)$(TargetName).dll;$(OutDir)$(TargetName).deps.json;$(OutDir)$(TargetName).pdb" />
+    </ItemGroup>
+    <Delete Files="@(OlderModDll)" />
   </Target>
 
 </Project>
